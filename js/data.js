@@ -27,10 +27,12 @@ export const PASSIVE = { vigore: ['Vigore', '+8% ai danni degli attacchi base pe
 export const RAR = [['Comune', '#c9bfae'], ['Pregiato', '#7fc27a'], ['Raro', '#6aa8f0'], ['Leggendario', '#f0a63c']];
 const MAT = { conflusso: 'del Sottoponte', vulcan: 'di Ignis Burg', celestus: 'di Solaria', oceanus: 'di Porto Corallo', ailos: 'di Astropolis', velitos: 'di Aethelia', aeternus: 'di Chronos', cripta: 'del Sigillo' };
 const ADJ = [['consunta', 'da viaggio', 'semplice'], ['temprata', 'lucente', 'fidata'], ['runica', 'del Capitano', 'cesellata'], ['dell\'Alba', 'degli Esarchi', 'del Patto']];
+// Concordanza degli aggettivi in -a con l'arma: un Bastone, dei Pugnali
+const conc = (w, a) => { const e = { Bastone: 'o', Pugnali: 'i' }[w]; if (!e) return a; if (/a$/.test(a) && !/ /.test(a)) return a.slice(0, -1) + e; return e === 'i' && !/ /.test(a) ? a.replace(/e$/, 'i') : a; };
 const r = Math.random, pick = a => a[r() * a.length | 0];
 export function genItem(slot, lvl, rar, zone, cls) {
   const m = 1 + rar * .16, it = { id: r().toString(36).slice(2, 9), slot, rar, lvl }; const b = () => { const k = pick(['crit', 'hp', 'abil', 'vig']); it[k] = (it[k] || 0) + { crit: 3, hp: 12 + lvl * 3, abil: 6, vig: 8 }[k]; };
-  if (slot === 'arma') { it.dmg = Math.round((11 + lvl * 3.3) * m * (.95 + r() * .1)); it.name = `${CLASSES[cls].w} ${rar === 0 ? MAT[zone] : pick(ADJ[rar])}${rar ? ' ' + MAT[zone] : ''}`; } else if (slot === 'armatura') { it.arm = Math.round((5 + lvl * 2.1) * m); it.name = `${pick(['Corazza', 'Giubba', 'Veste'])} ${pick(ADJ[rar])} ${MAT[zone]}`; } else { it.name = `${pick(['Medaglione', 'Anello', 'Ciondolo'])} ${MAT[zone]}`; b(); }
+  if (slot === 'arma') { it.dmg = Math.round((11 + lvl * 3.3) * m * (.95 + r() * .1)); it.name = `${CLASSES[cls].w} ${rar === 0 ? MAT[zone] : conc(CLASSES[cls].w, pick(ADJ[rar]))}${rar ? ' ' + MAT[zone] : ''}`; } else if (slot === 'armatura') { it.arm = Math.round((5 + lvl * 2.1) * m); it.name = `${pick(['Corazza', 'Giubba', 'Veste'])} ${pick(ADJ[rar])} ${MAT[zone]}`; } else { it.name = `${pick(['Medaglione', 'Anello', 'Ciondolo'])} ${MAT[zone]}`; b(); }
   for (let i = 0; i < rar; i++) b(); it.val = Math.round((30 + lvl * 16) * (1 + rar * 1.1)); return it;
 }
 export const statLine = i => [i.dmg && `${i.dmg} danno`, i.arm && `${i.arm} armatura`, i.crit && `+${i.crit}% critico`, i.hp && `+${i.hp} vita`, i.abil && `+${i.abil}% abilità`, i.vig && `+${i.vig} Vigore`].filter(Boolean).join(', ');

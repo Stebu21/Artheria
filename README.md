@@ -15,20 +15,32 @@ Serve un browser recente con WebGL 2. I salvataggi restano nel browser.
 | --- | --- |
 | WASD, Maiusc | muoversi, correre |
 | Mouse, rotella | telecamera, zoom |
-| Clic sinistro o F | attaccare |
-| Clic destro o Q | parare |
-| Spazio | schivare |
+| Clic sinistro o F | attaccare; tieni premuto per il colpo caricato |
+| Clic destro o Q | parare; all'ultimo istante respinge il colpo |
+| Spazio | schivare; all'ultimo istante il tempo rallenta |
+| X | Furia, quando la barra è piena |
 | 1, 2, 3, 4 | abilità |
 | R | pozione |
-| E | parlare e interagire |
+| E | parlare, interagire, eseguire un nemico con l'equilibrio spezzato |
+| H | Lupo delle brume (dopo il primo settore, fuori dagli scontri) |
 | I, K, J, M, L | zaino, talenti, diario, mappa, atlante |
 | Esc | menu |
+
+Funziona anche con un controller standard (X colpo, A usa, B schiva, Y Furia, LB para, RB aggancia, LT pozione, croce e RT abilità) e con i comandi a schermo su telefono.
+
+## Combattimento
+
+- Parate e colpi pesanti riempiono la barra gialla dell'equilibrio: quando si spezza, E esegue il nemico.
+- I nemici d'élite hanno un tratto (ardente, vorace, fulminante, glaciale, inflessibile, duplice).
+- Dopo aver preso il frammento di un settore, nella sua arena si apre uno Squarcio: ondate sempre più dure, con un dono da scegliere dopo ognuna.
+- Nelle botteghe la Forgia potenzia arma e armatura fino a +5.
 
 ## Struttura
 
 - `js/story.js` trama, missioni, dialoghi, finali e apertura
 - `js/data.js` classi, stirpi, oggetti, nemici e voci dell'atlante
 - `js/game.js` controlli, combattimento, intelligenza dei nemici, salvataggi
+- `js/arts.js` Furia, esecuzioni, tratti, Squarci, cavalcatura, controller
 - `js/world.js` zone ed edifici, `js/models.js` personaggi e creature
 - `js/gfx.js` resa grafica, `js/audio.js` musica ed effetti, `js/ui.js` interfaccia
 - `strumenti/file_unico.py` ricrea `scarica/Artheria.html` (servono Python e Node)
