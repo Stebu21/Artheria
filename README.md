@@ -22,7 +22,7 @@ Serve un browser recente con WebGL 2. I salvataggi restano nel browser.
 | 1, 2, 3, 4 | abilità |
 | R | pozione |
 | E | parlare, interagire, eseguire un nemico con l'equilibrio spezzato |
-| H | Lupo delle brume (dopo il primo settore, fuori dagli scontri) |
+| H | Lupo delle brume (da quando si può viaggiare con la carovana, fuori dagli scontri) |
 | I, K, J, M, L | zaino, talenti, diario, mappa, atlante |
 | Esc | menu |
 
