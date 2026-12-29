@@ -1,5 +1,5 @@
 // Modelli procedurali: costruttore di geometrie, personaggi, creature e animazioni.
-import { THREE, TAU, clamp, lerp, damp, rng } from './core.js';
+import { THREE, TAU, clamp, lerp, damp, rng, fbm } from './core.js';
 import { envMat, inkMat, ombraMat, makeMat } from './gfx.js';
 
 const V = new THREE.Vector3(),
@@ -456,7 +456,42 @@ export class Kit {
       true,
     );
   }
+  // un masso vero: tagli netti, spigoli smussati, strati
+  masso(r, x, y, z, o = {}) {
+    const v = (this.r() * 6) | 0;
+    return this.add(
+      geo('ms' + v, () => {
+        const g = new THREE.IcosahedronGeometry(1, 4),
+          p = g.attributes.position,
+          R = rng(v * 71 + 13),
+          T = Array.from({ length: 11 }, (_, i) => [new THREE.Vector3(R() - 0.5, (R() - 0.5) * (i < 3 ? 0.4 : 1.1), R() - 0.5).normalize(), 0.52 + R() * 0.34]),
+          q = new THREE.Vector3();
+        for (let i = 0; i < p.count; i++) {
+          q.fromBufferAttribute(p, i);
+          const a = q.x * 3.1 + v * 9,
+            b = q.z * 3.1 + q.y * 1.7;
+          q.multiplyScalar(0.92 + 0.22 * fbm(a, b, 3));
+          for (const [n, d] of T) {
+            const e = q.dot(n) - d;
+            if (e > 0) q.addScaledVector(n, -e * 0.94);
+          }
+          q.y += Math.sin(q.y * 17 + v) * 0.012;
+          p.setXYZ(i, q.x, q.y, q.z);
+        }
+        g.computeVertexNormals();
+        return g;
+      }),
+      r * 1.2 * (o.kx || 1),
+      r * 1.2 * (o.ky || 1),
+      r * 1.2 * (o.kz || 1),
+      x,
+      y,
+      z,
+      { p: 6, ...o },
+    );
+  }
   rock(r, x, y, z, o = {}) {
+    if (o.d === 1 && !Kit.vivo && r > 0.3) return this.masso(r, x, y, z, o);
     return this.add(
       geo('r' + (o.d || 0), () => new THREE.IcosahedronGeometry(1, o.d || 0)),
       r * (o.kx || 1),

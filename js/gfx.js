@@ -132,7 +132,7 @@ vec3 paint(vec3 c, vec2 u, vec4 fx, vec3 wp, inout vec3 glow){
     vec3 so=c*mix(te.rgb*2.*(.6+.8*te2.g),pr.rgb*2.*(.55+.9*pr2.g),verde)*(.86+.28*m2);
     so=mix(so,so*vec3(1.10,1.02,.72),verde*smoothstep(.52,.8,g)*.55);
     gH=mix(te.a,pr.a,verde);gB=mix(.035,.0,verde);gL=.5;
-    if(fx.w>.02){ vec2 ru=vec2(wp.x*.8+wp.z*.8,wp.y*1.25); vec4 k1=T(6.,ru*.13),k2=T(6.,ru.yx*.41); vec3 rk=mix(c,vec3(dot(c,vec3(.4,.5,.1))),.45)*k1.rgb*2.1*(.55+.9*k2.g); float q=smoothstep(.30,.52,fx.w+(k1.a-.5)*.35); so=mix(so,rk,q);gH=mix(gH,k1.a,q);gB=mix(gB,.35,q);gL=mix(gL,2.5,q); }
+    if(fx.w>.02){ vec3 fn=abs(cross(dFdx(wp),dFdy(wp))); float lx=smoothstep(.38,.62,fn.x/(fn.x+fn.z+1e-5)); vec2 rx=vec2(wp.z,wp.y)*vec2(.13,.15),rz=vec2(wp.x+37.,wp.y)*vec2(.13,.15); vec4 k1=mix(T(6.,rz),T(6.,rx),lx),k2=mix(T(6.,rz.yx*3.1),T(6.,rx.yx*3.1),lx); vec3 rk=mix(c,vec3(dot(c,vec3(.4,.5,.1))),.45)*k1.rgb*2.1*(.55+.9*k2.g); float q=smoothstep(.30,.52,fx.w+(k1.a-.5)*.35); so=mix(so,rk,q);gH=mix(gH,k1.a,q);gB=mix(gB,.35,q);gL=mix(gL,2.5,q); }
     vec4 ci=T(8.,wp.xz*.235); vec3 lastre=uRoad*ci.rgb*2.12*(.84+.32*m2); vec3 batt=mix(uRoad,c*vec3(1.25,1.02,.8),.35)*te.rgb*2.1*(.6+.8*te2.g);
     float pav=smoothstep(.62,.80,fx.z), st=smoothstep(.34,.60,fx.z+(g-.5)*.30+(ci.a-.5)*.22*pav);
     c=mix(so,mix(batt,lastre,pav),st);
