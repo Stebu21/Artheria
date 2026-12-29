@@ -227,7 +227,7 @@ export const VITA = {
       a = e.yaw + 0.42,
       f = c.fov,
       as = c.aspect;
-    c.fov = 24;
+    c.fov = as < 1 ? (Math.atan(Math.tan(0.157) / as) * 360) / Math.PI : 18;
     c.updateProjectionMatrix();
     c.position.set(T.x + Math.sin(a) * 1.75 * s, T.y + 0.06, T.z + Math.cos(a) * 1.75 * s);
     c.lookAt(T.x, T.y - 0.045 * s, T.z);
