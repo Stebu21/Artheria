@@ -1,3 +1,7 @@
+@font-face{font-family:Cinzel;src:url(../fonts/cinzel.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fonts/alegreya-latin-400-normal.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fonts/alegreya-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fonts/alegreya-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{color-scheme:dark;--ink:#120c0e;--night:#1a1216;--paper:#e2cf9f;--paper2:#cdb67f;--gold:#e0ab48;--red:#c8402e;--blue:#5f9fd8;--txt:#f3e7cd;--t:Cinzel,'Times New Roman',serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--txt);font:17px/1.45 Alegreya,Georgia,serif;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}#ui{position:fixed;inset:0;pointer-events:none}#ui>*{pointer-events:none}
@@ -58,3 +62,13 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;pointer-e
 .touch .fur{width:170px;left:max(20px,env(safe-area-inset-left));transform:none;bottom:auto;top:112px}.touch .fur span{bottom:auto;top:12px;text-align:left}
 @media(max-width:700px){.bs{grid-template-columns:repeat(2,minmax(0,1fr))}.bs button{min-height:120px;padding:10px}.bs i{width:26px;height:26px;margin:4px}.fur{width:240px}.combo{top:38%}}
 @media(max-height:480px){.bs button{min-height:0;padding:8px}.bs i{display:none}.end.boon{gap:6px;padding:8px}.end.boon h2{font-size:26px}}
+
+/* ritratti nel riquadro della vita */
+.vit{padding-left:92px;min-height:88px;width:min(390px,52vw)}
+.rit{position:absolute;left:0;top:0;width:82px;height:82px;min-height:0;padding:0;border-radius:50%;pointer-events:auto;background:#1a1114;box-shadow:0 0 0 3px #0b0607,0 0 0 5px #b8863a,0 6px 18px #000a}.rit img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.rit b{position:absolute;right:-7px;bottom:-5px;min-width:30px;height:30px;padding:0 5px;border-radius:15px;background:#8e2f1e;box-shadow:0 0 0 2px #0b0607,0 0 0 3px #b8863a;font:700 16px/30px var(--t);color:#ffe9b8;text-align:center}
+.vit .n span{font-size:14px;font-family:Alegreya}
+.cmp{display:flex;align-items:center;gap:10px;margin:13px 0 0 -72px}.cmp img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #0b0607,0 0 0 3px #b8863a,0 4px 12px #0009;background:#1a1114}.cmp>div{flex:1}.cmp .bar{width:132px;height:8px}
+.map h3,.map p{text-shadow:0 0 4px #000,0 1px 3px #000,0 0 14px #000}.map h3{font-size:17px}
+.map::before{content:"";position:absolute;right:-20px;top:120px;bottom:-16px;left:-30px;background:linear-gradient(270deg,#120b0ea8,#120b0e70 55%,transparent);z-index:-1;border-radius:2px}
+@media(max-width:700px),(max-height:480px){.vit{padding-left:66px;min-height:62px}.rit{width:58px;height:58px}.rit b{min-width:24px;height:24px;font-size:13px;line-height:24px}.cmp{margin:9px 0 0 -58px}.cmp img{width:38px;height:38px}.cmp .bar{width:92px}.map::before{top:88px}}
+.chi{display:flex;gap:14px;align-items:center;margin:16px 0 8px}.chi img{width:92px;height:92px;border-radius:4px;border:2px solid #1c100a;box-shadow:0 0 0 1px #8a6a34;flex:none}.chi h3{margin-top:0}

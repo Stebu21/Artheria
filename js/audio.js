@@ -561,6 +561,31 @@ const FX = {
     for (const [d, r, v] of [[0, 0.8, 0.16], [0.08, 0.7, 0.12]]) c('erba', v, { d, r, w: 0.04 });
   },
   orologio: () => c('orologio', 0.5, { w: 0.4 }),
+  miao: () => c('gatto', 0.4, { j: 0.16 }),
+  // le fusa: un ronzio che entra ed esce col respiro
+  fusa: () => {
+    const t = A.currentTime,
+      n = (A.sampleRate * 2.6) | 0,
+      b = A.createBuffer(1, n, A.sampleRate),
+      d = b.getChannelData(0),
+      s = A.createBufferSource(),
+      g = A.createGain();
+    let y = 0,
+      z = 0;
+    for (let i = 0; i < n; i++) {
+      const q = i / A.sampleRate,
+        f = 24 + Math.sin(q * 2.4) * 1.5;
+      z += f / A.sampleRate;
+      y += (Math.random() * 2 - 1 - y) * 0.035;
+      d[i] = y * Math.exp(-(z % 1) * 5) * (0.45 + 0.55 * Math.sin((q / 1.3) * Math.PI) ** 2) * 9 * Math.min(1, q * 6, (2.6 - q) * 4);
+    }
+    s.buffer = b;
+    g.gain.value = 0.24;
+    s.connect(g);
+    g.connect(SF);
+    s.start(t);
+    note(scala('celesta', [67, 71, 74, 79], 0.14, 1.4, 0.35));
+  },
   applauso: () => c('applauso', 0.6, { w: 0.25, j: 0.02 }),
 };
 export const sfx = n => {
