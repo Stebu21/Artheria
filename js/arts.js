@@ -154,7 +154,7 @@ export const ARTS = {
   /* ---------- Cavalcatura ---------- */
   ride() {
     const P = G.P; if (this.mount) return this.unmount(); if (!P || G.mode !== 'play' || UI.open || P.st !== 'idle') return; if (G.S.main < 6) return UI.toast('Nessuna cavalcatura, per ora'); if (G.zoneId === 'cripta') return UI.toast('Il lupo non scende nella Cripta'); if (G.fight > 0) return UI.toast('Non durante uno scontro');
-    const r = this.mount = build({ kind: 'wolf', h: 1.75, coat: '#cfd4dc', trim: '#6d7688', eyes: '#ffd76a', spike: '#8fa8d8', saddle: '#8e2f1e' }); G.scene.add(r.group); r.group.position.copy(P.p); this.dust(P.p.x, P.p.y + .4, P.p.z, 16, 1.4, '#cfd4e8'); snd.sfx('ululato'); this.stepT = 0;
+    const r = this.mount = build({ kind: 'wolf', mod: 'b_lupo_sella', h: 1.75, coat: '#cfd4dc', trim: '#6d7688', eyes: '#ffd76a', spike: '#8fa8d8', saddle: '#8e2f1e' }); G.scene.add(r.group); r.group.position.copy(P.p); this.dust(P.p.x, P.p.y + .4, P.p.z, 16, 1.4, '#cfd4e8'); snd.sfx('ululato'); this.stepT = 0;
   },
   unmount() { const m = this.mount; if (!m) return; const p = m.group.position; if (G.P) { this.dust(p.x, p.y + .4, p.z, 12, 1.2, '#cfd4e8'); G.P.air = 0; } G.scene.remove(m.group); m.dispose(); this.mount = null; },
   mountUp(P, dt) { const m = this.mount; if (G.fight > 0 && G.foes().some(e => e.aggro && dist2(e.p, P.p) < 9)) return this.unmount(); m.group.position.copy(P.p); m.group.rotation.y = P.yaw; m.anim({ dt, st: 'idle', k: 0, sp: Math.min(7, P.sp * .55) }); P.air = .78 + Math.sin(m.ph * 2) * .05 * clamp(P.sp / 6); if (P.sp > 6 && (this.stepT -= dt) < 0) { this.stepT = .16; this.dust(P.p.x - Math.sin(P.yaw), P.p.y + .1, P.p.z - Math.cos(P.yaw), 2, .8); } },

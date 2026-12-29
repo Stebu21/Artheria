@@ -42,7 +42,7 @@ const V = { coat: '#241a2c', trim: '#6a4a8a', hat: 'cappuccio', eyes: '#c07aff',
 export const FOES = {
   velato: { n: 'Velato', m: { ...V, weapon: 'pugnale', off: 'pugnale' }, hp: 46, d: 9, sp: 4.2, rg: 1.9, w: .5, cd: 1.5, xp: 16 },
   officiante: { n: 'Officiante del Velo', m: { ...V, coat: '#3a2050', weapon: 'bastone', wg: '#c07aff', skirt: .72 }, hp: 38, d: 11, sp: 3.2, rg: 13, w: .8, cd: 2.4, xp: 20, shot: '#b06aff' },
-  bandito: { n: 'Bandito di strada', m: { coat: '#6a5236', weapon: 'sciabola', hs: 'cresta', bare: 1, strap: 1, trim: '#8a6a4a' }, hp: 50, d: 9, sp: 4.1, rg: 2, w: .5, cd: 1.6, xp: 15 },
+  bandito: { n: 'Bandito di strada', alt: 'bandita', m: { coat: '#6a5236', weapon: 'sciabola', hs: 'cresta', bare: 1, strap: 1, trim: '#8a6a4a' }, hp: 50, d: 9, sp: 4.1, rg: 2, w: .5, cd: 1.6, xp: 15 },
   lupo: { n: 'Lupo mutato', m: { kind: 'wolf' }, hp: 40, d: 10, sp: 6, rg: 2.2, w: .45, cd: 1.7, xp: 15, dash: 1 },
   scoria: { n: 'Servo di scoria', m: { golem: 1, coat: '#4a3d3b', glowC: '#ff6a1a', h: 1.12 }, hp: 92, d: 16, sp: 2.7, rg: 2.7, w: .85, cd: 2.2, xp: 26, r: .75, slam: 2.7, c: '#ff6a1a' },
   maglio: { n: 'Maglio Nero traviato', m: { coat: '#44444c', trim: '#b8642e', metal: '#4a4a52', plate: 1, pauldron: 1, hat2: 'maschera', hat: 'elmo', bulk: 1.18, h: 1.06, weapon: 'martello', eyes: '#c07aff', skirt: .55 }, hp: 82, d: 15, sp: 3.3, rg: 2.6, w: .75, cd: 2, xp: 24, slam: 2.5 },
@@ -68,6 +68,10 @@ export const FOES = {
   severian: { n: 'Severian Aldor, il Settimo Seggio', boss: 1, m: { coat: '#f0e6cf', trim: '#d9a83c', skirt: .78, hat: 'mitra', cape: '#8e1b24', weapon: 'bastone', wg: '#ffe08a', beard: '#d9d4c8', hair: '#d9d4c8', skin: '#e0b898', eyes: '#c07aff', h: 1.3 }, hp: 620, d: 24, sp: 3.6, rg: 12, w: .7, cd: 1.2, xp: 250, r: .8, c: '#ffe08a', pat: ['volley', 'lines', 'blink', 'rain', 'summon'], sum: 'giustiziere' },
   ombra: { n: 'L\'Ombra del Sigillo', boss: 1, m: { ghost: 1, crown: 1, coat: '#120a1c', trim: '#6a2fb0', hat: 'cappuccio', eyes: '#d08aff', weapon: 'falce', wc: '#b06aff', wg: '#b06aff', h: 3 }, hp: 980, d: 27, sp: 3.4, rg: 5.4, w: .8, cd: 1.1, xp: 400, r: 1.7, c: '#b06aff', fl: 1, pat: ['slam', 'spiral', 'charge', 'clock', 'rain', 'spin', 'summon'], sum: 'spettro' }
 };
+
+// chi e' scolpito: ogni nemico ha il suo modello (js/persona.js per la gente, js/bestie.js per le creature)
+for (const [k, m, x] of [['velato'], ['officiante'], ['bandito'], ['lupo', 'b_lupo_mutato'], ['scoria', 'b_scoria'], ['maglio', 'g_vulcan'], ['lanciere', 'g_celestus'], ['spettro', 'b_ombra_velo'], ['granchio', 'b_granchio'], ['corsaro'], ['pistolero'], ['custode', 'b_custode'], ['astrale', 'b_astrale'], ['rapace', 'b_rapace'], ['predone'], ['ingranaggio', 'b_ingranaggio'], ['battito', 'g_aeternus'], ['giustiziere'],
+  ['colosso', 'b_colosso'], ['malachia', 'malachia', { scala: 1.6 }], ['marea', 'b_kraken'], ['eco', 'b_eco'], ['strige', 'b_strige'], ['carnefice', 'b_carnefice'], ['severian', 'severian', { scala: 1.3 }], ['ombra', 'b_ombra']]) Object.assign(FOES[k].m, { mod: m || k }, x);
 
 /* ---------- Atlante: voci tratte dalla Guida del Giocatore ---------- */
 export const CODEX = {
